@@ -65,7 +65,6 @@
           <a href="assets/overview.png" target="_blank" rel="noopener" aria-label="Open the full-size TEMPO overview">
             <img src="assets/overview.png" width="2830" height="950" fetchpriority="high" decoding="async" alt="TEMPO overview with a frozen vision-language model, a less frequently updated semantic projection layer, and a more frequently updated action expert.">
           </a>
-          <figcaption><strong>TL;DR:</strong> TEMPO freezes the vision-language backbone and uses two reinforcement-learning loops: slower semantic updates and faster action-expert updates for robot manipulation.</figcaption>
         </figure>
       </div>
     </section>
@@ -75,60 +74,34 @@
         <div class="section-heading centered">
           <h2>Video</h2>
         </div>
-        <div class="video-group-heading">
-          <h3>Real-robot demonstrations</h3>
-        </div>
         <article class="demo-task">
-          <div class="demo-task-heading">
-            <h4>Task 1 &middot; Block sliding</h4>
-            <p>Slide the block into the drawer.</p>
-          </div>
           <div class="demo-grid">
             <figure class="demo-clip">
               <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task1-flower-rl.jpg" aria-label="Block sliding with FLOWER-RL">
                 <source src="assets/task1-flower-rl.mp4" type="video/mp4">
               </video>
-              <figcaption>FLOWER-RL</figcaption>
             </figure>
             <figure class="demo-clip">
               <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task1-tempo.jpg" aria-label="Block sliding with TEMPO">
                 <source src="assets/task1-tempo.mp4" type="video/mp4">
               </video>
-              <figcaption>TEMPO</figcaption>
             </figure>
           </div>
-          <figure class="trial-summary" aria-label="Block-sliding success counts shown in the source video: FLOWER-RL 6 of 10, TEMPO 8 of 10">
-            <figcaption>Successes in the 10-trial video summary</figcaption>
-            <div class="trial-bar-row"><span>FLOWER-RL</span><span class="trial-track"><span style="--success:60%"></span></span><strong>6 / 10</strong></div>
-            <div class="trial-bar-row"><span>TEMPO</span><span class="trial-track tempo"><span style="--success:80%"></span></span><strong>8 / 10</strong></div>
-          </figure>
         </article>
         <article class="demo-task">
-          <div class="demo-task-heading">
-            <h4>Task 2 &middot; Car retrieval</h4>
-            <p>Take the car from the drawer and place it on the table.</p>
-          </div>
           <div class="demo-grid">
             <figure class="demo-clip">
               <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task2-flower-rl.jpg" aria-label="Car retrieval with FLOWER-RL">
                 <source src="assets/task2-flower-rl.mp4" type="video/mp4">
               </video>
-              <figcaption>FLOWER-RL</figcaption>
             </figure>
             <figure class="demo-clip">
               <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task2-tempo.jpg" aria-label="Car retrieval with TEMPO">
                 <source src="assets/task2-tempo.mp4" type="video/mp4">
               </video>
-              <figcaption>TEMPO</figcaption>
             </figure>
           </div>
-          <figure class="trial-summary" aria-label="Car-retrieval success counts shown in the source video: FLOWER-RL 5 of 10, TEMPO 8 of 10">
-            <figcaption>Successes in the 10-trial video summary</figcaption>
-            <div class="trial-bar-row"><span>FLOWER-RL</span><span class="trial-track"><span style="--success:50%"></span></span><strong>5 / 10</strong></div>
-            <div class="trial-bar-row"><span>TEMPO</span><span class="trial-track tempo"><span style="--success:80%"></span></span><strong>8 / 10</strong></div>
-          </figure>
         </article>
-        <p class="demo-note">The clips include successful and unsuccessful attempts. Counts reproduce the summaries displayed in the source footage; training curves and the evaluation protocol appear below.</p>
       </div>
     </section>
 
@@ -136,17 +109,8 @@
       <div class="page-shell demo-shell">
         <div class="section-heading centered">
           <h2>Simulation comparison</h2>
-          <p>A representative CALVIN example comparing FLOWER and TEMPO on the same task instruction.</p>
         </div>
         <article class="demo-task simulation-demo">
-          <div class="demo-task-heading">
-            <h3>Lift the blue block from the sliding cabinet</h3>
-            <p>Earlier actions are retained for context. These are individual recorded rollouts, not aggregate success rates.</p>
-          </div>
-          <div class="simulation-controls">
-            <button class="simulation-play-button" type="button" data-simulation-play>Play both from start</button>
-            <span>The clips have different lengths and can also be played separately.</span>
-          </div>
           <div class="demo-grid simulation-grid">
             <figure class="demo-clip">
               <div class="simulation-method"><strong>FLOWER</strong><span class="outcome-badge outcome-failure">Failure</span></div>
@@ -154,7 +118,6 @@
                 <source src="assets/sim-flower-failure.mp4" type="video/mp4">
                 Your browser does not support embedded video.
               </video>
-              <figcaption>FLOWER does not complete the blue-block lift in this recorded rollout.</figcaption>
             </figure>
             <figure class="demo-clip">
               <div class="simulation-method"><strong>TEMPO</strong><span class="outcome-badge outcome-success">Success</span></div>
@@ -162,10 +125,8 @@
                 <source src="assets/sim-tempo-success.mp4" type="video/mp4">
                 Your browser does not support embedded video.
               </video>
-              <figcaption>TEMPO completes the blue-block lift in this recorded rollout.</figcaption>
             </figure>
           </div>
-          <p class="simulation-status" role="status" aria-live="polite"></p>
         </article>
       </div>
     </section>
@@ -227,16 +188,13 @@
       <div class="page-shell">
         <div class="section-heading centered">
           <h2>Results</h2>
-          <p>
-            Selected CALVIN ABC→D results. Columns 1–5 report success rates for completing each prefix of a five-task chain; Avg. Len. is the average completed length. The full comparison is in the paper.
-          </p>
         </div>
 
         <span class="mobile-scroll-hint table-scroll-hint" aria-hidden="true">Swipe to view all columns →</span>
-        <h3 class="table-title">CALVIN ABC→D experimental results.</h3>
+        <h3 class="table-title">CALVIN ABC→D · Selected results</h3>
         <div class="table-wrap compact-table" role="region" aria-label="CALVIN benchmark results" tabindex="0">
           <table>
-            <caption class="visually-hidden">CALVIN ABC→D experimental results.</caption>
+            <caption class="visually-hidden">Selected CALVIN ABC→D experimental results.</caption>
             <thead>
               <tr>
                 <th scope="col">Method</th>
@@ -277,18 +235,11 @@
           </table>
         </div>
 
-        <div class="result-summary">
-          <p>TEMPO achieves the best overall long-horizon performance on CALVIN ABC→D, ranking first in SR5 and Avg. Len. with 81.7% and 4.59, respectively.</p>
-        </div>
       </div>
     </section>
 
     <section class="content-section" id="ablations">
       <div class="page-shell">
-        <div class="section-heading centered">
-          <h2>Ablations</h2>
-        </div>
-
         <div class="ablation-stack">
           <article class="analysis-card">
             <span class="mobile-scroll-hint table-scroll-hint" aria-hidden="true">Swipe to view all columns →</span>
@@ -318,7 +269,6 @@
                 </tbody>
               </table>
             </div>
-            <p class="table-note">Updating both modules yields the highest five-step success rate and average sequence length.</p>
           </article>
 
           <article class="analysis-card">
@@ -349,7 +299,6 @@
                 </tbody>
               </table>
             </div>
-            <p class="table-note">The 5:1 and 10:1 settings outperform equal-frequency updates.</p>
           </article>
         </div>
       </div>
@@ -362,7 +311,7 @@
           <p>Each task uses 60 demonstrations before online RL post-training.</p>
         </div>
 
-        <p class="experiment-protocol">For each random seed, 20 trials are evaluated at every checkpoint and the binary task rewards are summed, assigning 1 to success and 0 to failure. Shaded regions denote one standard deviation across three independent random seeds. Across both tasks, evaluation rewards fluctuate early and then improve and stabilize. TEMPO reaches and maintains higher reward levels than FLOWER-RL during the later stages of post-training.</p>
+        <p class="experiment-protocol">Each checkpoint uses 20 trials; shading denotes one standard deviation across three independent seeds.</p>
 
         <article class="experiment-row">
           <figure class="paper-figure curve-figure">
@@ -396,7 +345,6 @@
           </figure>
         </article>
 
-        <p class="real-world-note">When the drawer is already fully open, FLOWER-RL and TEMPO achieve comparable performance. Their performance gap mainly emerges when the limited drawer opening leaves insufficient space for direct target-object manipulation.</p>
       </div>
     </section>
 
@@ -436,6 +384,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261130"></script>
 </body>
 </html>

@@ -80,26 +80,3 @@ window.addEventListener(
 );
 
 updateNavigation();
-
-const simulationPlayButton = document.querySelector("[data-simulation-play]");
-const simulationStatus = document.querySelector(".simulation-status");
-const simulationVideos = Array.from(document.querySelectorAll("#simulation video"));
-
-simulationPlayButton?.addEventListener("click", async () => {
-  if (simulationVideos.length !== 2) return;
-
-  simulationStatus.textContent = "Starting both clips…";
-  simulationVideos.forEach((video) => {
-    video.pause();
-    video.currentTime = 0;
-    video.muted = true;
-  });
-
-  const results = await Promise.allSettled(simulationVideos.map((video) => video.play()));
-  if (results.every((result) => result.status === "fulfilled")) {
-    simulationStatus.textContent = "Both clips started. Use the individual controls to pause or seek.";
-    simulationPlayButton.textContent = "Restart both from start";
-  } else {
-    simulationStatus.textContent = "Could not start both clips. Please use the individual play controls.";
-  }
-});
