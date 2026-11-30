@@ -23,6 +23,7 @@
     <div class="page-shell nav-inner">
       <a class="wordmark" href="#top">TEMPO</a>
       <div class="nav-links">
+        <a href="#overview">Overview</a>
         <a href="#video">Video</a>
         <a href="#simulation">Simulation</a>
         <a href="#abstract">Abstract</a>
@@ -38,9 +39,6 @@
   <header class="paper-hero" id="top">
     <div class="page-shell hero-inner">
       <h1><span>TEMPO:</span> Semantic-Action Decoupled RL Post-Training for Vision-Language-Action Models</h1>
-      <p class="hero-subtitle">
-        A semantic-action decoupled, two-timescale RL post-training framework that adapts the semantic projection layer and low-level action expert through dedicated RL optimization loops with module-specific update frequencies.
-      </p>
       <p class="author-line">Anonymous Authors</p>
       <p class="venue-label">IEEE Robotics and Automation Letters (RA-L) &middot; Revised and resubmitted</p>
       <div class="hero-actions" aria-label="Project resources">
@@ -61,26 +59,39 @@
   </header>
 
   <main id="main-content">
+    <section class="overview-section" id="overview" aria-label="Project overview">
+      <div class="page-shell page-shell-wide">
+        <figure class="overview-figure">
+          <a href="assets/overview.png" target="_blank" rel="noopener" aria-label="Open the full-size TEMPO overview">
+            <img src="assets/overview.png" width="2830" height="950" fetchpriority="high" decoding="async" alt="TEMPO overview with a frozen vision-language model, a less frequently updated semantic projection layer, and a more frequently updated action expert.">
+          </a>
+          <figcaption><strong>TL;DR:</strong> TEMPO freezes the vision-language backbone and uses two reinforcement-learning loops: slower semantic updates and faster action-expert updates for robot manipulation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="content-section video-section video-section-first" id="video">
       <div class="page-shell demo-shell">
         <div class="section-heading centered">
-          <h2>Real-robot demonstrations</h2>
-          <p>Two manipulation tasks, with FLOWER-RL and TEMPO shown separately.</p>
+          <h2>Video</h2>
+        </div>
+        <div class="video-group-heading">
+          <h3>Real-robot demonstrations</h3>
         </div>
         <article class="demo-task">
           <div class="demo-task-heading">
-            <h3>Task 1 &middot; Block sliding</h3>
+            <h4>Task 1 &middot; Block sliding</h4>
             <p>Slide the block into the drawer.</p>
           </div>
           <div class="demo-grid">
             <figure class="demo-clip">
-              <video controls preload="metadata" playsinline poster="assets/task1-flower-rl.jpg" aria-label="Block sliding with FLOWER-RL">
+              <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task1-flower-rl.jpg" aria-label="Block sliding with FLOWER-RL">
                 <source src="assets/task1-flower-rl.mp4" type="video/mp4">
               </video>
               <figcaption>FLOWER-RL</figcaption>
             </figure>
             <figure class="demo-clip">
-              <video controls preload="metadata" playsinline poster="assets/task1-tempo.jpg" aria-label="Block sliding with TEMPO">
+              <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task1-tempo.jpg" aria-label="Block sliding with TEMPO">
                 <source src="assets/task1-tempo.mp4" type="video/mp4">
               </video>
               <figcaption>TEMPO</figcaption>
@@ -94,18 +105,18 @@
         </article>
         <article class="demo-task">
           <div class="demo-task-heading">
-            <h3>Task 2 &middot; Car retrieval</h3>
+            <h4>Task 2 &middot; Car retrieval</h4>
             <p>Take the car from the drawer and place it on the table.</p>
           </div>
           <div class="demo-grid">
             <figure class="demo-clip">
-              <video controls preload="metadata" playsinline poster="assets/task2-flower-rl.jpg" aria-label="Car retrieval with FLOWER-RL">
+              <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task2-flower-rl.jpg" aria-label="Car retrieval with FLOWER-RL">
                 <source src="assets/task2-flower-rl.mp4" type="video/mp4">
               </video>
               <figcaption>FLOWER-RL</figcaption>
             </figure>
             <figure class="demo-clip">
-              <video controls preload="metadata" playsinline poster="assets/task2-tempo.jpg" aria-label="Car retrieval with TEMPO">
+              <video controls autoplay muted loop preload="metadata" playsinline poster="assets/task2-tempo.jpg" aria-label="Car retrieval with TEMPO">
                 <source src="assets/task2-tempo.mp4" type="video/mp4">
               </video>
               <figcaption>TEMPO</figcaption>
@@ -139,7 +150,7 @@
           <div class="demo-grid simulation-grid">
             <figure class="demo-clip">
               <div class="simulation-method"><strong>FLOWER</strong><span class="outcome-badge outcome-failure">Failure</span></div>
-              <video controls muted preload="none" playsinline poster="assets/sim-flower-failure-poster.jpg" aria-label="FLOWER simulation rollout: unsuccessful blue-block lift">
+              <video controls autoplay muted loop preload="metadata" playsinline poster="assets/sim-flower-failure-poster.jpg" aria-label="FLOWER simulation rollout: unsuccessful blue-block lift">
                 <source src="assets/sim-flower-failure.mp4" type="video/mp4">
                 Your browser does not support embedded video.
               </video>
@@ -147,7 +158,7 @@
             </figure>
             <figure class="demo-clip">
               <div class="simulation-method"><strong>TEMPO</strong><span class="outcome-badge outcome-success">Success</span></div>
-              <video controls muted preload="none" playsinline poster="assets/sim-tempo-success-poster.jpg" aria-label="TEMPO simulation rollout: successful blue-block lift">
+              <video controls autoplay muted loop preload="metadata" playsinline poster="assets/sim-tempo-success-poster.jpg" aria-label="TEMPO simulation rollout: successful blue-block lift">
                 <source src="assets/sim-tempo-success.mp4" type="video/mp4">
                 Your browser does not support embedded video.
               </video>
@@ -156,20 +167,6 @@
           </div>
           <p class="simulation-status" role="status" aria-live="polite"></p>
         </article>
-      </div>
-    </section>
-
-    <section class="overview-section" aria-label="Method overview">
-      <div class="page-shell page-shell-wide">
-        <figure class="overview-figure scrollable-figure">
-          <a href="assets/overview.png" target="_blank" rel="noopener">
-            <img src="assets/overview.png" width="2830" height="950" fetchpriority="high" decoding="async" alt="TEMPO overview with a frozen vision-language model, a less frequently updated semantic projection layer, and a more frequently updated action expert.">
-          </a>
-          <span class="mobile-scroll-hint" aria-hidden="true">Swipe to view the full figure →</span>
-          <figcaption>
-            Method overview. TEMPO keeps the VLM frozen and decouples the reinforcement learning update frequencies of the semantic projection layer and action expert, updating the former less frequently and the latter more frequently.
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -190,27 +187,13 @@
           </p>
         </div>
 
-        <div class="contribution-block">
-          <h3>Contributions</h3>
-          <ol class="contribution-list">
-            <li>
-              TEMPO optimizes the semantic projection layer and action expert through dedicated RL loops while keeping the pretrained vision-language backbone frozen to preserve its large-scale semantic knowledge.
-            </li>
-            <li>
-              A module-specific update-frequency strategy updates the semantic projection layer less frequently to mitigate latent-action drift and the action expert more frequently to incorporate control feedback efficiently.
-            </li>
-            <li>
-              Evaluation on CALVIN and two real-world manipulation tasks shows improved long-horizon simulation performance and higher rewards in physical experiments.
-            </li>
-          </ol>
-        </div>
       </div>
     </section>
 
     <section class="content-section" id="method">
       <div class="page-shell page-shell-wide">
-        <div class="section-heading">
-          <h2>Method</h2>
+        <div class="section-heading centered">
+          <h2>Method Overview</h2>
         </div>
 
         <figure class="paper-figure framework-figure scrollable-figure">
@@ -245,7 +228,7 @@
         <div class="section-heading centered">
           <h2>Results</h2>
           <p>
-            Following the standard CALVIN protocol, columns 1–5 report success rates (SR) for completing the first <span class="math">k</span> tasks in a five-instruction chain, where <span class="math">k</span> = 1, …, 5. Avg. Len. is the average number of consecutively completed tasks from the beginning of each chain.
+            Selected CALVIN ABC→D results. Columns 1–5 report success rates for completing each prefix of a five-task chain; Avg. Len. is the average completed length. The full comparison is in the paper.
           </p>
         </div>
 
@@ -267,60 +250,8 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">RT-1</th>
-                <td>53.3</td><td>22.2</td><td>9.4</td><td>3.8</td><td>1.3</td><td>0.90</td>
-              </tr>
-              <tr>
-                <th scope="row">RoboFlamingo</th>
-                <td>82.4</td><td>61.9</td><td>46.6</td><td>33.1</td><td>23.5</td><td>2.47</td>
-              </tr>
-              <tr>
-                <th scope="row">SuSIE</th>
-                <td>87.0</td><td>69.0</td><td>49.0</td><td>38.0</td><td>26.0</td><td>2.69</td>
-              </tr>
-              <tr>
-                <th scope="row">GR-1</th>
-                <td>85.4</td><td>71.2</td><td>59.6</td><td>49.7</td><td>40.1</td><td>3.06</td>
-              </tr>
-              <tr>
-                <th scope="row">3D Diffuser Actor</th>
-                <td>92.2</td><td>78.7</td><td>63.9</td><td>51.2</td><td>41.2</td><td>3.27</td>
-              </tr>
-              <tr>
-                <th scope="row">OpenVLA</th>
-                <td>91.3</td><td>77.8</td><td>62.0</td><td>52.1</td><td>43.5</td><td>3.27</td>
-              </tr>
-              <tr>
-                <th scope="row">CLOVER</th>
-                <td>96.0</td><td>83.5</td><td>70.8</td><td>57.5</td><td>45.4</td><td>3.53</td>
-              </tr>
-              <tr>
-                <th scope="row">RoboDual</th>
-                <td>94.4</td><td>82.7</td><td>72.1</td><td>62.4</td><td>54.4</td><td>3.66</td>
-              </tr>
-              <tr>
-                <th scope="row">π<sub>0</sub></th>
-                <td>93.8</td><td>85.0</td><td>76.7</td><td>68.1</td><td>59.9</td><td>3.84</td>
-              </tr>
-              <tr>
                 <th scope="row">π<sub>0.5</sub></th>
                 <td>92.7</td><td>84.6</td><td>77.3</td><td>69.3</td><td>61.2</td><td>3.85</td>
-              </tr>
-              <tr>
-                <th scope="row">UP-VLA</th>
-                <td>92.8</td><td>86.5</td><td>81.5</td><td>76.9</td><td>69.9</td><td>4.08</td>
-              </tr>
-              <tr>
-                <th scope="row">RoboVLMs</th>
-                <td>98.0</td><td>93.6</td><td>85.4</td><td>77.8</td><td>70.4</td><td>4.25</td>
-              </tr>
-              <tr>
-                <th scope="row">Seer-Large</th>
-                <td>96.3</td><td>91.6</td><td>86.1</td><td>80.3</td><td>74.0</td><td>4.28</td>
-              </tr>
-              <tr>
-                <th scope="row">VPP</th>
-                <td>96.5</td><td>90.9</td><td>86.6</td><td>82.0</td><td>76.9</td><td>4.33</td>
               </tr>
               <tr>
                 <th scope="row">UNIVLA</th>
@@ -356,7 +287,6 @@
       <div class="page-shell">
         <div class="section-heading centered">
           <h2>Ablations</h2>
-          <p>The analyses follow the same CALVIN five-instruction-chain evaluation protocol as the main comparison.</p>
         </div>
 
         <div class="ablation-stack">
@@ -388,7 +318,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="table-note">The w/o projection update variant keeps the semantic projection layer fixed and updates only the action expert, whereas the w/o expert update variant keeps the action expert fixed and updates only the semantic projection layer. Neither variant matches full TEMPO in SR5 or Avg. Len. Full TEMPO achieves the highest SR5 and Avg. Len., indicating that the semantic projection layer and action expert provide complementary adaptation capabilities.</p>
+            <p class="table-note">Updating both modules yields the highest five-step success rate and average sequence length.</p>
           </article>
 
           <article class="analysis-card">
@@ -419,46 +349,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="table-note">The 5:1 and 10:1 settings outperform the equal-frequency 1:1 setting. Performance therefore depends not only on applying RL updates, but also on the relative update frequencies assigned to the two modules.</p>
-          </article>
-
-          <article class="analysis-card">
-            <span class="mobile-scroll-hint table-scroll-hint" aria-hidden="true">Swipe to view all columns →</span>
-            <h3 class="table-title">RL post-training task-set size comparison.</h3>
-            <div class="table-wrap compact-table" role="region" aria-label="RL post-training task-set size comparison" tabindex="0">
-              <table>
-                <caption class="visually-hidden">RL post-training task-set size comparison.</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">RL task-set size</th>
-                    <th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">Avg. Len.</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="ours-row">
-                    <th scope="row">1</th>
-                    <td>99.4</td><td>96.6</td><td><strong>92.5</strong></td><td><strong>87.4</strong></td><td><strong>81.2</strong></td><td><strong>4.57</strong></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">2</th>
-                    <td>99.6</td><td><strong>97.2</strong></td><td>91.9</td><td>86.0</td><td>79.2</td><td>4.54</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">4</th>
-                    <td><strong>99.9</strong></td><td>96.9</td><td>92.0</td><td>86.8</td><td>80.1</td><td>4.56</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">7</th>
-                    <td>99.7</td><td>97.1</td><td>92.4</td><td>85.5</td><td>79.1</td><td>4.54</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">34</th>
-                    <td>99.6</td><td>96.8</td><td>92.2</td><td>86.3</td><td>79.2</td><td>4.54</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="table-note">Under the fixed 10:1 update-frequency ratio, the task-set size denotes the number of selected subtasks among CALVIN’s 34 subtasks, rather than the instruction-chain length. Performance does not improve monotonically as the task set expands.</p>
+            <p class="table-note">The 5:1 and 10:1 settings outperform equal-frequency updates.</p>
           </article>
         </div>
       </div>
@@ -468,17 +359,8 @@
       <div class="page-shell page-shell-wide">
         <div class="section-heading">
           <h2>Real World</h2>
-          <p>
-            We conduct multi-stage language-conditioned manipulation experiments using a 6-DoF Synria Alicia-D robot arm, a single-DoF gripper, an Intel RealSense D435i third-person camera, and a wrist-mounted D405. Both tasks require the robot to satisfy a prerequisite before interacting with the target object. We collect 60 demonstrations per task, resulting in 120 episodes before online RL post-training.
-          </p>
+          <p>Each task uses 60 demonstrations before online RL post-training.</p>
         </div>
-
-        <figure class="platform-figure">
-          <a href="assets/realworld-platform.jpg" target="_blank" rel="noopener">
-            <img src="assets/realworld-platform.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Real-world robot setup with the robot arm, overhead camera, and wrist-mounted camera labeled in the source footage.">
-          </a>
-          <figcaption>Real-robot platform and camera setup, shown in the original experimental footage.</figcaption>
-        </figure>
 
         <p class="experiment-protocol">For each random seed, 20 trials are evaluated at every checkpoint and the binary task rewards are summed, assigning 1 to success and 0 to failure. Shaded regions denote one standard deviation across three independent random seeds. Across both tasks, evaluation rewards fluctuate early and then improve and stabilize. TEMPO reaches and maintains higher reward levels than FLOWER-RL during the later stages of post-training.</p>
 
