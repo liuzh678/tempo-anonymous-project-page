@@ -15,6 +15,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="refined.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,12 +36,12 @@
 
   <header class="paper-hero" id="top">
     <div class="page-shell hero-inner">
-      <p class="venue-label">Anonymous Project Page</p>
       <h1><span>TEMPO:</span> Semantic-Action Decoupled RL Post-Training for Vision-Language-Action Models</h1>
       <p class="hero-subtitle">
         A semantic-action decoupled, two-timescale RL post-training framework that adapts the semantic projection layer and low-level action expert through dedicated RL optimization loops with module-specific update frequencies.
       </p>
       <p class="author-line">Anonymous Authors</p>
+      <p class="venue-label">IEEE Robotics and Automation Letters (RA-L) &middot; Revised and resubmitted</p>
       <div class="hero-actions" aria-label="Project resources">
         <a class="resource-button primary" href="https://arxiv.org/pdf/2608.07314" target="_blank" rel="noopener noreferrer">
           <span class="resource-icon" aria-hidden="true">PDF</span>
@@ -52,7 +53,7 @@
         </a>
         <a class="resource-button" href="#video">
           <span class="resource-icon" aria-hidden="true">&#9654;</span>
-          <span>Video</span>
+          <span>Real-robot demos</span>
         </a>
       </div>
     </div>
@@ -60,17 +61,62 @@
 
   <main id="main-content">
     <section class="content-section video-section video-section-first" id="video">
-      <div class="page-shell">
+      <div class="page-shell demo-shell">
         <div class="section-heading centered">
-          <h2>Video</h2>
-          <p>A three-minute presentation of the motivation, method, and experimental evaluation.</p>
+          <h2>Real-robot demonstrations</h2>
+          <p>Two manipulation tasks, with FLOWER-RL and TEMPO shown separately.</p>
         </div>
-        <div class="video-frame">
-          <video controls preload="metadata" playsinline poster="assets/tempo_video_poster.jpg">
-            <source src="assets/tempo_paper_video.mp4" type="video/mp4">
-            Your browser does not support embedded video.
-          </video>
-        </div>
+        <article class="demo-task">
+          <div class="demo-task-heading">
+            <h3>Task 1 &middot; Block sliding</h3>
+            <p>Slide the block into the drawer.</p>
+          </div>
+          <div class="demo-grid">
+            <figure class="demo-clip">
+              <video controls preload="metadata" playsinline poster="assets/task1-flower-rl.jpg" aria-label="Block sliding with FLOWER-RL">
+                <source src="assets/task1-flower-rl.mp4" type="video/mp4">
+              </video>
+              <figcaption>FLOWER-RL</figcaption>
+            </figure>
+            <figure class="demo-clip">
+              <video controls preload="metadata" playsinline poster="assets/task1-tempo.jpg" aria-label="Block sliding with TEMPO">
+                <source src="assets/task1-tempo.mp4" type="video/mp4">
+              </video>
+              <figcaption>TEMPO</figcaption>
+            </figure>
+          </div>
+          <figure class="trial-summary" aria-label="Block-sliding success counts shown in the source video: FLOWER-RL 6 of 10, TEMPO 8 of 10">
+            <figcaption>Successes in the 10-trial video summary</figcaption>
+            <div class="trial-bar-row"><span>FLOWER-RL</span><span class="trial-track"><span style="--success:60%"></span></span><strong>6 / 10</strong></div>
+            <div class="trial-bar-row"><span>TEMPO</span><span class="trial-track tempo"><span style="--success:80%"></span></span><strong>8 / 10</strong></div>
+          </figure>
+        </article>
+        <article class="demo-task">
+          <div class="demo-task-heading">
+            <h3>Task 2 &middot; Car retrieval</h3>
+            <p>Take the car from the drawer and place it on the table.</p>
+          </div>
+          <div class="demo-grid">
+            <figure class="demo-clip">
+              <video controls preload="metadata" playsinline poster="assets/task2-flower-rl.jpg" aria-label="Car retrieval with FLOWER-RL">
+                <source src="assets/task2-flower-rl.mp4" type="video/mp4">
+              </video>
+              <figcaption>FLOWER-RL</figcaption>
+            </figure>
+            <figure class="demo-clip">
+              <video controls preload="metadata" playsinline poster="assets/task2-tempo.jpg" aria-label="Car retrieval with TEMPO">
+                <source src="assets/task2-tempo.mp4" type="video/mp4">
+              </video>
+              <figcaption>TEMPO</figcaption>
+            </figure>
+          </div>
+          <figure class="trial-summary" aria-label="Car-retrieval success counts shown in the source video: FLOWER-RL 5 of 10, TEMPO 8 of 10">
+            <figcaption>Successes in the 10-trial video summary</figcaption>
+            <div class="trial-bar-row"><span>FLOWER-RL</span><span class="trial-track"><span style="--success:50%"></span></span><strong>5 / 10</strong></div>
+            <div class="trial-bar-row"><span>TEMPO</span><span class="trial-track tempo"><span style="--success:80%"></span></span><strong>8 / 10</strong></div>
+          </figure>
+        </article>
+        <p class="demo-note">The clips include successful and unsuccessful attempts. Counts reproduce the summaries displayed in the source footage; training curves and the evaluation protocol appear below.</p>
       </div>
     </section>
 
@@ -387,6 +433,13 @@
             We conduct multi-stage language-conditioned manipulation experiments using a 6-DoF Synria Alicia-D robot arm, a single-DoF gripper, an Intel RealSense D435i third-person camera, and a wrist-mounted D405. Both tasks require the robot to satisfy a prerequisite before interacting with the target object. We collect 60 demonstrations per task, resulting in 120 episodes before online RL post-training.
           </p>
         </div>
+
+        <figure class="platform-figure">
+          <a href="assets/realworld-platform.jpg" target="_blank" rel="noopener">
+            <img src="assets/realworld-platform.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Real-world robot setup with the robot arm, overhead camera, and wrist-mounted camera labeled in the source footage.">
+          </a>
+          <figcaption>Real-robot platform and camera setup, shown in the original experimental footage.</figcaption>
+        </figure>
 
         <p class="experiment-protocol">For each random seed, 20 trials are evaluated at every checkpoint and the binary task rewards are summed, assigning 1 to success and 0 to failure. Shaded regions denote one standard deviation across three independent random seeds. Across both tasks, evaluation rewards fluctuate early and then improve and stabilize. TEMPO reaches and maintains higher reward levels than FLOWER-RL during the later stages of post-training.</p>
 
