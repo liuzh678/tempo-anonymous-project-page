@@ -92,6 +92,21 @@ thead { background: #253957; }
 .platform-figure { max-width: 620px; margin: 26px auto; }
 .platform-figure img { border: 1px solid var(--line); border-radius: 10px; }
 .platform-figure figcaption { margin-top: 9px; color: var(--muted); font-size: 13px; text-align: center; }
+.simulation-section { padding: 4px 0 55px; background: transparent; }
+.simulation-demo .demo-task-heading p { max-width: 800px; }
+.simulation-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 18px; }
+.simulation-controls > span { color: var(--muted); font-size: 13px; }
+.simulation-play-button { min-height: 38px; padding: 0 14px; border: 1px solid var(--blue); border-radius: 8px; background: var(--blue); color: white; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.simulation-play-button:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.simulation-play-button:focus-visible { outline: 3px solid #9bbcff; outline-offset: 3px; }
+.simulation-method { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: var(--ink); font-size: 14px; }
+.outcome-badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.outcome-failure { color: #a43334; background: #fff0ef; }
+.outcome-success { color: #267347; background: #eaf6ee; }
+.simulation-grid .demo-clip video { aspect-ratio: 1 / 1; }
+.simulation-grid .demo-clip figcaption { color: var(--body); font-size: 13px; font-weight: 400; line-height: 1.55; }
+.simulation-status { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+.simulation-status:empty { display: none; }
 
 @media (max-width: 720px) {
   .page-shell, .page-shell-wide { width: calc(100% - 28px); }
@@ -101,6 +116,7 @@ thead { background: #253957; }
   .paper-hero .venue-label { font-size: 13px; }
   .content-section { padding: 48px 0; }
   .video-section-first { padding: 6px 0 45px; }
+  .simulation-section { padding: 0 0 45px; }
   .overview-section { padding-bottom: 42px; }
   .section-heading h2 { font-size: 26px; }
   .demo-task { padding: 15px; }

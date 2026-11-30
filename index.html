@@ -24,6 +24,7 @@
       <a class="wordmark" href="#top">TEMPO</a>
       <div class="nav-links">
         <a href="#video">Video</a>
+        <a href="#simulation">Simulation</a>
         <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
@@ -117,6 +118,44 @@
           </figure>
         </article>
         <p class="demo-note">The clips include successful and unsuccessful attempts. Counts reproduce the summaries displayed in the source footage; training curves and the evaluation protocol appear below.</p>
+      </div>
+    </section>
+
+    <section class="content-section simulation-section" id="simulation">
+      <div class="page-shell demo-shell">
+        <div class="section-heading centered">
+          <h2>Simulation comparison</h2>
+          <p>A representative CALVIN example comparing FLOWER and TEMPO on the same task instruction.</p>
+        </div>
+        <article class="demo-task simulation-demo">
+          <div class="demo-task-heading">
+            <h3>Lift the blue block from the sliding cabinet</h3>
+            <p>Earlier actions are retained for context. These are individual recorded rollouts, not aggregate success rates.</p>
+          </div>
+          <div class="simulation-controls">
+            <button class="simulation-play-button" type="button" data-simulation-play>Play both from start</button>
+            <span>The clips have different lengths and can also be played separately.</span>
+          </div>
+          <div class="demo-grid simulation-grid">
+            <figure class="demo-clip">
+              <div class="simulation-method"><strong>FLOWER</strong><span class="outcome-badge outcome-failure">Failure</span></div>
+              <video controls muted preload="none" playsinline poster="assets/sim-flower-failure-poster.jpg" aria-label="FLOWER simulation rollout: unsuccessful blue-block lift">
+                <source src="assets/sim-flower-failure.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+              <figcaption>FLOWER does not complete the blue-block lift in this recorded rollout.</figcaption>
+            </figure>
+            <figure class="demo-clip">
+              <div class="simulation-method"><strong>TEMPO</strong><span class="outcome-badge outcome-success">Success</span></div>
+              <video controls muted preload="none" playsinline poster="assets/sim-tempo-success-poster.jpg" aria-label="TEMPO simulation rollout: successful blue-block lift">
+                <source src="assets/sim-tempo-success.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+              <figcaption>TEMPO completes the blue-block lift in this recorded rollout.</figcaption>
+            </figure>
+          </div>
+          <p class="simulation-status" role="status" aria-live="polite"></p>
+        </article>
       </div>
     </section>
 
