@@ -13,6 +13,17 @@ function replaceOnce(text, target, replacement) {
 }
 
 let html = read('index.template.html');
+// These three above-the-fold visuals should paint even while media requests stall.
+// Leave large figures, MP4s and originals independently cacheable.
+let embedded = 0;
+html = html.replace(/\b(srcset|poster)="(assets\/display\/[a-z0-9-]+\.(webp|jpg))" data-embed="\1"/g,
+  (_, attr, file, ext) => {
+    const data = fs.readFileSync(path.join(root, file));
+    if (data.length > 100_000) throw new Error('Do not embed large images: ' + file);
+    embedded++;
+    return attr+'="data:image/'+(ext==='jpg'?'jpeg':ext)+';base64,'+data.toString('base64')+'"';
+  });
+if (embedded !== 3) throw new Error('Expected the overview and first pair of posters to be embedded.');
 for (const [file, tag] of [
   ['styles.css', '<link rel="stylesheet" href="styles.css">'],
   ['design.css', '<link rel="stylesheet" href="design.css">'],
