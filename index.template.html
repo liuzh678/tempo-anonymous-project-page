@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEMPO: Semantic-Action Decoupled RL Post-Training for Vision-Language-Action Models</title>
+  <meta name="description" content="TEMPO is a semantic-action decoupled, two-timescale RL post-training framework for vision-language-action models.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="TEMPO: Semantic-Action Decoupled RL Post-Training for Vision-Language-Action Models">
+  <meta property="og:description" content="TEMPO freezes the pretrained vision-language backbone and adapts the semantic projection layer and action expert through dedicated RL optimization loops with module-specific update frequencies.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="refined.css?v=20261130">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="page-shell nav-inner">
+      <a class="wordmark" href="#top">TEMPO</a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#video">Video</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#ablations">Ablations</a>
+        <a href="#real-world">Real World</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="paper-hero" id="top">
+    <div class="page-shell hero-inner">
+      <h1><span>TEMPO:</span> Semantic-Action Decoupled RL Post-Training for Vision-Language-Action Models</h1>
+      <p class="author-line">Anonymous Authors</p>
+      <p class="venue-label">IEEE Robotics and Automation Letters (RA-L) &middot; Revised and resubmitted</p>
+      <div class="hero-actions" aria-label="Project resources">
+        <a class="resource-button primary" href="https://arxiv.org/pdf/2608.07314" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon" aria-hidden="true">PDF</span>
+          <span>Paper</span>
+        </a>
+        <a class="resource-button" href="https://anonymous.4open.science/r/TEMPO-RL/README.md" target="_blank" rel="noopener noreferrer">
+          <span class="resource-icon code-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span>Code</span>
+        </a>
+        <a class="resource-button" href="#video">
+          <span class="resource-icon" aria-hidden="true">&#9654;</span>
+          <span>Real-robot demos</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="overview-section" id="overview" aria-label="Project overview">
+      <div class="page-shell page-shell-wide">
+        <figure class="overview-figure">
+          <a href="assets/overview.png" target="_blank" rel="noopener" aria-label="Open the full-size TEMPO overview">
+            <picture>
+              <source srcset="assets/overview-web.webp" type="image/webp">
+              <img src="assets/overview.png" width="2830" height="950" fetchpriority="high" decoding="async" alt="TEMPO overview with a frozen vision-language model, a less frequently updated semantic projection layer, and a more frequently updated action expert.">
+            </picture>
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section video-section video-section-first" id="video">
+      <div class="page-shell demo-shell">
+        <div class="section-heading centered">
+          <h2>Video</h2>
+        </div>
+        <article class="demo-task">
+          <div class="demo-grid">
+            <figure class="demo-clip">
+              <video controls muted loop preload="none" playsinline data-autoplay poster="assets/task1-flower-rl.jpg" aria-label="Block sliding with FLOWER-RL">
+                <source src="assets/task1-flower-rl-web.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure class="demo-clip">
+              <video controls muted loop preload="none" playsinline data-autoplay poster="assets/task1-tempo.jpg" aria-label="Block sliding with TEMPO">
+                <source src="assets/task1-tempo-web.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </article>
+        <article class="demo-task">
+          <div class="demo-grid">
+            <figure class="demo-clip">
+              <video controls muted loop preload="none" playsinline data-autoplay data-poster="assets/task2-flower-rl.jpg" aria-label="Car retrieval with FLOWER-RL">
+                <source src="assets/task2-flower-rl-web.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure class="demo-clip">
+              <video controls muted loop preload="none" playsinline data-autoplay data-poster="assets/task2-tempo.jpg" aria-label="Car retrieval with TEMPO">
+                <source src="assets/task2-tempo-web.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section simulation-section" id="simulation">
+      <div class="page-shell demo-shell">
+        <div class="section-heading centered">
+          <h2>Simulation comparison</h2>
+        </div>
+        <article class="demo-task simulation-demo">
+          <div class="demo-grid simulation-grid">
+            <figure class="demo-clip">
+              <div class="simulation-method"><strong>FLOWER</strong><span class="outcome-badge outcome-failure">Failure</span></div>
+              <video controls muted loop preload="none" playsinline data-autoplay data-poster="assets/sim-flower-failure-poster.jpg" aria-label="FLOWER simulation rollout: unsuccessful blue-block lift">
+                <source src="assets/sim-flower-failure-web.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+            </figure>
+            <figure class="demo-clip">
+              <div class="simulation-method"><strong>TEMPO</strong><span class="outcome-badge outcome-success">Success</span></div>
+              <video controls muted loop preload="none" playsinline data-autoplay data-poster="assets/sim-tempo-success-poster.jpg" aria-label="TEMPO simulation rollout: successful blue-block lift">
+                <source src="assets/sim-tempo-success-web.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section section-tint" id="abstract">
+      <div class="page-shell prose-shell">
+        <div class="section-heading centered">
+          <h2>Abstract</h2>
+        </div>
+        <div class="abstract-copy">
+          <p>
+            Vision-language-action (VLA) models are commonly adapted to downstream manipulation tasks via supervised fine-tuning (SFT) or online reinforcement learning (RL) post-training. SFT is prone to distribution mismatch, and existing RL approaches typically apply a single, uniform update strategy to all model components, ignoring their distinct functional roles.
+          </p>
+          <p>
+            We propose TEMPO, a semantic-action decoupled, two-timescale RL post-training framework for VLA models. TEMPO freezes the pretrained vision-language backbone to preserve general semantic representations, and restricts adaptation to two components with dedicated RL optimization loops: the semantic projection layer and the low-level action expert. We update them at different rates—the semantic projection layer infrequently, to keep the latent action stable, and the action expert frequently, to rapidly incorporate control feedback from online interaction.
+          </p>
+          <p>
+            This decoupling RL fine-tuning strategy prevents fast policy updates from destabilizing high-level semantic representations while still allowing the action expert to learn efficiently from online feedback. Experiments on the CALVIN benchmark and real-world manipulation tasks demonstrate that TEMPO consistently outperforms both pretrained state-of-the-art VLA models and the RL post-training baseline, while reaching and maintaining higher evaluation rewards on two real-world tasks.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="content-section" id="method">
+      <div class="page-shell page-shell-wide">
+        <div class="section-heading centered">
+          <h2>Method Overview</h2>
+        </div>
+
+        <figure class="paper-figure framework-figure scrollable-figure">
+          <a href="assets/framework_overview.png" target="_blank" rel="noopener">
+            <picture>
+              <source srcset="assets/framework-overview-web.webp" type="image/webp">
+              <img src="assets/framework_overview.png" width="6015" height="3103" loading="lazy" decoding="async" alt="TEMPO framework with a frozen VLM, semantic projection loop, action-expert loop, replay buffers, critics, and environment interaction.">
+            </picture>
+          </a>
+          <span class="mobile-scroll-hint" aria-hidden="true">Swipe to view the full figure →</span>
+        </figure>
+
+        <div class="method-points">
+          <article>
+            <span class="method-index">01</span>
+            <h3>Frozen backbone</h3>
+            <p>The pretrained vision-language backbone remains frozen during RL post-training.</p>
+          </article>
+          <article>
+            <span class="method-index">02</span>
+            <h3>Semantic-level RL</h3>
+            <p>A dedicated TD3 loop optimizes the semantic projection layer from <span class="math">h<sub>t</sub></span> to the latent action <span class="math">z<sub>t</sub></span>.</p>
+          </article>
+          <article>
+            <span class="method-index">03</span>
+            <h3>Action-level RL</h3>
+            <p>A separate TD3 loop optimizes the action expert from <span class="math">z<sub>t</sub></span> to executable robot action chunks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-tint" id="results">
+      <div class="page-shell">
+        <div class="section-heading centered">
+          <h2>Results</h2>
+        </div>
+
+        <span class="mobile-scroll-hint table-scroll-hint" aria-hidden="true">Swipe to view all columns →</span>
+        <h3 class="table-title">CALVIN ABC→D · Selected results</h3>
+        <div class="table-wrap compact-table" role="region" aria-label="CALVIN benchmark results" tabindex="0">
+          <table>
+            <caption class="visually-hidden">Selected CALVIN ABC→D experimental results.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">1</th>
+                <th scope="col">2</th>
+                <th scope="col">3</th>
+                <th scope="col">4</th>
+                <th scope="col">5</th>
+                <th scope="col">Avg. Len.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">π<sub>0.5</sub></th>
+                <td>92.7</td><td>84.6</td><td>77.3</td><td>69.3</td><td>61.2</td><td>3.85</td>
+              </tr>
+              <tr>
+                <th scope="row">UNIVLA</th>
+                <td>98.9</td><td>94.8</td><td>89.0</td><td>82.8</td><td>75.1</td><td>4.41</td>
+              </tr>
+              <tr>
+                <th scope="row">DeFI</th>
+                <td>97.9</td><td>94.2</td><td>90.7</td><td>87.0</td><td>81.2</td><td>4.51</td>
+              </tr>
+              <tr class="reference-row">
+                <th scope="row">FLOWER</th>
+                <td>99.4</td><td>95.8</td><td>90.7</td><td>84.9</td><td>77.8</td><td>4.49</td>
+              </tr>
+              <tr class="reference-row">
+                <th scope="row">FLOWER-RL</th>
+                <td>99.4</td><td>96.7</td><td>91.3</td><td>85.5</td><td>78.4</td><td>4.51</td>
+              </tr>
+              <tr class="ours-row main-ours-row">
+                <th scope="row">TEMPO (Ours)</th>
+                <td>100.0</td><td>97.1</td><td>92.9</td><td>87.1</td><td>81.7</td><td>4.59</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="content-section" id="ablations">
+      <div class="page-shell">
+        <div class="ablation-stack">
+          <article class="analysis-card">
+            <span class="mobile-scroll-hint table-scroll-hint" aria-hidden="true">Swipe to view all columns →</span>
+            <h3 class="table-title">Component ablation.</h3>
+            <div class="table-wrap compact-table" role="region" aria-label="Component ablation results" tabindex="0">
+              <table>
+                <caption class="visually-hidden">Component ablation.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Variant</th>
+                    <th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">Avg. Len.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="ours-row">
+                    <th scope="row">Ours (full)</th>
+                    <td><strong>100.0</strong></td><td>97.1</td><td><strong>92.9</strong></td><td><strong>87.1</strong></td><td><strong>81.7</strong></td><td><strong>4.59</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">w/o projection update</th>
+                    <td>99.9</td><td>96.8</td><td>91.6</td><td>86.1</td><td>79.8</td><td>4.54</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">w/o expert update</th>
+                    <td>99.9</td><td><strong>97.2</strong></td><td>92.2</td><td>85.6</td><td>79.6</td><td>4.55</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="analysis-card">
+            <span class="mobile-scroll-hint table-scroll-hint" aria-hidden="true">Swipe to view all columns →</span>
+            <h3 class="table-title">Action-to-semantic update-frequency ratios.</h3>
+            <div class="table-wrap compact-table" role="region" aria-label="Action-to-semantic update-frequency ratios" tabindex="0">
+              <table>
+                <caption class="visually-hidden">Action-to-semantic update-frequency ratios.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="math">f<sub>a</sub>:f<sub>s</sub></span></th>
+                    <th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">Avg. Len.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1:1</th>
+                    <td>98.6</td><td>94.8</td><td>90.0</td><td>84.5</td><td>77.7</td><td>4.46</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <th scope="row">5:1</th>
+                    <td><strong>100.0</strong></td><td><strong>97.1</strong></td><td><strong>92.9</strong></td><td>87.1</td><td><strong>81.7</strong></td><td><strong>4.59</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">10:1</th>
+                    <td>99.4</td><td>96.6</td><td>92.5</td><td><strong>87.4</strong></td><td>81.2</td><td>4.57</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-tint" id="real-world">
+      <div class="page-shell page-shell-wide">
+        <div class="section-heading">
+          <h2>Real World</h2>
+          <p>Each task uses 60 demonstrations before online RL post-training.</p>
+        </div>
+
+        <p class="experiment-protocol">Each checkpoint uses 20 trials; shading denotes one standard deviation across three independent seeds.</p>
+
+        <article class="experiment-row">
+          <figure class="paper-figure curve-figure">
+            <a href="assets/online_reinforcement.png" target="_blank" rel="noopener">
+              <picture>
+                <source srcset="assets/online-reinforcement-web.webp" type="image/webp">
+                <img src="assets/online_reinforcement.png" width="1224" height="732" loading="lazy" decoding="async" alt="Evaluation reward during online RL post-training for the block-sliding task.">
+              </picture>
+            </a>
+            <figcaption>Block sliding: evaluation reward during online RL post-training.</figcaption>
+          </figure>
+          <figure class="paper-figure sequence-figure scrollable-figure">
+            <a href="assets/realworld_comparison.png" target="_blank" rel="noopener">
+              <picture>
+                <source srcset="assets/realworld-comparison-web.webp" type="image/webp">
+                <img src="assets/realworld_comparison.png" width="4377" height="1152" loading="lazy" decoding="async" alt="FLOWER-RL and TEMPO execution sequences for sliding a block into a drawer.">
+              </picture>
+            </a>
+            <span class="mobile-scroll-hint" aria-hidden="true">Swipe to view the full sequence →</span>
+            <figcaption>Block sliding: FLOWER-RL directly manipulates the block without opening the drawer and fails, whereas TEMPO first opens the drawer and then slides the block inside.</figcaption>
+          </figure>
+        </article>
+
+        <article class="experiment-row">
+          <figure class="paper-figure curve-figure">
+            <a href="assets/online_reinforcement_task2.png" target="_blank" rel="noopener">
+              <picture>
+                <source srcset="assets/online-reinforcement-task2-web.webp" type="image/webp">
+                <img src="assets/online_reinforcement_task2.png" width="882" height="528" loading="lazy" decoding="async" alt="Evaluation reward during online RL post-training for the car-retrieval task.">
+              </picture>
+            </a>
+            <figcaption>Car retrieval: evaluation reward during online RL post-training.</figcaption>
+          </figure>
+          <figure class="paper-figure sequence-figure scrollable-figure">
+            <a href="assets/realworld_task2_comparison.png" target="_blank" rel="noopener">
+              <picture>
+                <source srcset="assets/realworld-task2-comparison-web.webp" type="image/webp">
+                <img src="assets/realworld_task2_comparison.png" width="4374" height="1138" loading="lazy" decoding="async" alt="FLOWER-RL and TEMPO execution sequences for retrieving a car from a drawer.">
+              </picture>
+            </a>
+            <span class="mobile-scroll-hint" aria-hidden="true">Swipe to view the full sequence →</span>
+            <figcaption>Car retrieval: FLOWER-RL fails to complete retrieval and placement, whereas TEMPO sequentially opens the drawer, retrieves the car, and places it on the table.</figcaption>
+          </figure>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="content-section citation-section" id="citation">
+      <div class="page-shell prose-shell">
+        <div class="section-heading centered">
+          <h2>Citation</h2>
+          <p>Please cite the arXiv preprint below.</p>
+        </div>
+        <div class="citation-actions">
+          <a class="resource-button" href="https://anonymous.4open.science/r/TEMPO-RL/README.md" target="_blank" rel="noopener noreferrer">
+            <span class="resource-icon code-icon" aria-hidden="true">&lt;/&gt;</span>
+            <span>Code</span>
+          </a>
+        </div>
+        <div class="bibtex-block">
+          <button class="copy-button" type="button" data-copy="bibtex" aria-live="polite">Copy BibTeX</button>
+          <pre id="bibtex">@misc{liu2026tempo,
+  title         = {TEMPO: Semantic-Action Decoupled RL Post-Training for Vision-Language-Action Models},
+  author        = {Ziheng Liu and Quantao Yang},
+  year          = {2026},
+  eprint        = {2608.07314},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  doi           = {10.48550/arXiv.2608.07314},
+  url           = {https://arxiv.org/abs/2608.07314}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>TEMPO</span>
+      <span>Anonymous project page</span>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261130"></script>
+  <script src="auto-play.js?v=20261202" defer></script>
+</body>
+</html>

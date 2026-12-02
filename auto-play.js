@@ -33,12 +33,28 @@
     });
   });
 
+  const showPoster = video => {
+    if (!video.dataset.poster) return;
+    video.poster = video.dataset.poster;
+    delete video.dataset.poster;
+  };
+
   if (!('IntersectionObserver' in window)) {
     videos.forEach(video => {
+      showPoster(video);
       state.get(video).visible = true;
       start(video);
     });
   } else {
+    const posterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        showPoster(entry.target);
+        posterObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '200px 0px' });
+    videos.filter(video => video.dataset.poster).forEach(video => posterObserver.observe(video));
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         const video = entry.target;
